@@ -62,12 +62,12 @@
     },
     {
       "descricao": "Agenda e publica o lote aprovado no Instagram fr1t0_cortes e no TikTok e YouTube pelo Chrome logado, respeitando limite e intervalo.",
-      "estado": "parado",
+      "estado": "trabalhando",
       "funcao": "Postagem",
       "id": "postagem",
       "tarefaAtual": "Aguardando aprovação dos cortes e login do TikTok e YouTube",
       "time": "viewz",
-      "ultimaAtualizacao": "2026-12-23T22:49:00-03:00",
+      "ultimaAtualizacao": "2026-12-24T10:03:52-03:00",
       "ultimoResultado": "Nenhuma postagem feita ainda."
     },
     {
@@ -91,5 +91,5 @@
       "ultimoResultado": "Campanha do Ciate encerrada em 23/12 às 20h sem cortes. Get Worship e Amazon Prime ativas."
     }
   ],
-  "atualizadoEm": "2026-12-24T10:03:38-03:00"
+  "atualizadoEm": "2026-12-24T10:03:52-03:00"
 }
