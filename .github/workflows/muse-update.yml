@@ -31,12 +31,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: "muse-status-update"
+  cancel-in-progress: false
+
 jobs:
   atualizar:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar repositorio
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Aplicar atualizacao no status.json
         env:
@@ -124,4 +130,5 @@ jobs:
           git config user.email "muse-bot@users.noreply.github.com"
           git add status.json
           git commit -m "[muse] atualiza status.json"
+          git pull --rebase origin main
           git push
