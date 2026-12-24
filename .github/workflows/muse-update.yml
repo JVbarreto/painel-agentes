@@ -1,0 +1,127 @@
+name: Atualizar Status (Webhook Muse)
+
+on:
+  repository_dispatch:
+    types: [muse-update]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "ID do agente (ex: edicao-cortes)"
+        required: true
+        type: string
+      estado:
+        description: "Novo estado"
+        required: true
+        type: choice
+        options:
+          - parado
+          - trabalhando
+          - esperando_aprovacao
+          - concluido
+          - bloqueado
+      tarefaAtual:
+        description: "Tarefa atual"
+        required: false
+        type: string
+      ultimoResultado:
+        description: "Ultimo resultado"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Aplicar atualizacao no status.json
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PAYLOAD_JSON: ${{ toJson(github.event.client_payload) }}
+          INPUT_ID: ${{ github.event.inputs.id }}
+          INPUT_ESTADO: ${{ github.event.inputs.estado }}
+          INPUT_TAREFA: ${{ github.event.inputs.tarefaAtual }}
+          INPUT_RESULTADO: ${{ github.event.inputs.ultimoResultado }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          VALID = {"parado", "trabalhando", "esperando_aprovacao", "concluido", "bloqueado"}
+          BRT = timezone(timedelta(hours=-3))
+          agora = datetime.now(BRT).isoformat(timespec="seconds")
+          status_path = Path("status.json")
+          dados = json.loads(status_path.read_text(encoding="utf-8"))
+
+          if os.environ.get("EVENT_NAME") == "workflow_dispatch":
+              payload = {
+                  "id": os.environ.get("INPUT_ID", "").strip(),
+                  "estado": os.environ.get("INPUT_ESTADO", "").strip(),
+                  "tarefaAtual": os.environ.get("INPUT_TAREFA", "") or None,
+                  "ultimoResultado": os.environ.get("INPUT_RESULTADO", "") or None,
+              }
+          else:
+              raw = os.environ.get("PAYLOAD_JSON", "{}")
+              payload = json.loads(raw) if raw else {}
+
+          if isinstance(payload.get("agentes"), list):
+              for item in payload["agentes"]:
+                  est = item.get("estado")
+                  if est is not None and est not in VALID:
+                      raise SystemExit(f"Estado invalido: {est}")
+              payload.setdefault("atualizadoEm", agora)
+              dados = payload
+          else:
+              agent_id = str(
+                  payload.get("id")
+                  or payload.get("agente")
+                  or payload.get("agent")
+                  or payload.get("agentId")
+                  or ""
+              ).strip()
+              if not agent_id:
+                  raise SystemExit("Payload sem 'id' do agente.")
+
+              alvo = next((a for a in dados.get("agentes", []) if a.get("id") == agent_id), None)
+              if alvo is None:
+                  raise SystemExit(f"Agente '{agent_id}' nao encontrado em status.json.")
+
+              estado = payload.get("estado", payload.get("status"))
+              if estado is not None:
+                  estado = str(estado).strip()
+                  if estado not in VALID:
+                      raise SystemExit(f"Estado invalido: {estado}")
+                  alvo["estado"] = estado
+
+              tarefa = payload.get("tarefaAtual", payload.get("tarefa", payload.get("task")))
+              if tarefa is not None:
+                  alvo["tarefaAtual"] = str(tarefa)
+
+              resultado = payload.get("ultimoResultado", payload.get("resultado", payload.get("result")))
+              if resultado is not None:
+                  alvo["ultimoResultado"] = str(resultado)
+
+              alvo["ultimaAtualizacao"] = payload.get("ultimaAtualizacao") or agora
+              dados["atualizadoEm"] = agora
+
+          status_path.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("status.json atualizado em", agora)
+          PY
+
+      - name: Commit e push
+        run: |
+          if git diff --quiet status.json; then
+            echo "Sem mudancas em status.json"
+            exit 0
+          fi
+          git config user.name "Muse Bot"
+          git config user.email "muse-bot@users.noreply.github.com"
+          git add status.json
+          git commit -m "[muse] atualiza status.json"
+          git push

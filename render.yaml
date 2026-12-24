@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: painel-agentes-muse
+    runtime: docker
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PAINEL_API_TOKEN
+        sync: false

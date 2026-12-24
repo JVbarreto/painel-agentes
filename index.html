@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Agentes • Escritório ao Vivo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="fio-luzes" aria-hidden="true">
+      <span class="luz-led"></span>
+      <span class="luz-led"></span>
+      <span class="luz-led"></span>
+      <span class="luz-led"></span>
+      <span class="luz-led"></span>
+      <span class="luz-led"></span>
+      <span class="luz-led"></span>
+    </div>
+
+    <div class="topo-marca">
+      <div class="marca-icone" aria-hidden="true">🌿</div>
+      <div class="topo-texto">
+        <h1>Painel de Agentes</h1>
+        <p class="subtitulo">Estúdio em 3 andares • Canal dark, Viewz &amp; Coffee Break</p>
+      </div>
+    </div>
+
+    <div class="topo-acoes">
+      <div class="topo-status">
+        <label class="controle-evento" title="Clima sazonal automático baseado no calendário do Brasil">
+          <span id="badge-evento" class="badge-evento">🌿 Dia comum</span>
+          <select id="select-evento" aria-label="Escolher evento sazonal">
+            <option value="auto">Auto (hoje)</option>
+            <option value="natal">🎄 Natal</option>
+            <option value="ano_novo">✨ Ano Novo</option>
+            <option value="carnaval">🎭 Carnaval</option>
+            <option value="pascoa">🐰 Páscoa</option>
+            <option value="festa_junina">🌽 Festa Junina</option>
+            <option value="independencia">🇧🇷 Independência</option>
+            <option value="criancas">🎈 Dia das Crianças</option>
+            <option value="halloween">🎃 Halloween</option>
+            <option value="consciencia_negra">✊ Consciência Negra</option>
+            <option value="padrao">🌿 Dia comum</option>
+          </select>
+        </label>
+        <div class="controle-ambiente" title="Paisagem das janelas atualizada automaticamente pela estação do ano no Brasil e horário local">
+          <span id="badge-ambiente" class="badge-ambiente">☀️ Verão • 🌙 Noite</span>
+          <select id="select-estacao" aria-label="Escolher estação do ano">
+            <option value="auto">Estação: Auto</option>
+            <option value="verao">☀️ Verão</option>
+            <option value="outono">🍂 Outono</option>
+            <option value="inverno">❄️ Inverno</option>
+            <option value="primavera">🌸 Primavera</option>
+          </select>
+          <select id="select-horario" aria-label="Escolher período do dia">
+            <option value="auto">Hora: Auto</option>
+            <option value="amanhecer">🌅 Amanhecer</option>
+            <option value="manha">☀️ Manhã</option>
+            <option value="tarde">🌤️ Tarde</option>
+            <option value="entardecer">🌇 Entardecer</option>
+            <option value="noite">🌙 Noite</option>
+          </select>
+        </div>
+        <span id="badge-conexao" class="badge-conexao conectando">
+          <span class="badge-ponto"></span>
+          <span id="texto-conexao">Conectando...</span>
+        </span>
+        <span class="ultima-leitura">🕒 <span id="relogio">--:--:--</span></span>
+      </div>
+      <div class="topo-botoes">
+        <button id="btn-som-global" class="btn-som-global" type="button" hidden>🎵 Lo-Fi ativo</button>
+        <button id="btn-simular" class="btn-secundario" type="button">▶ Simular</button>
+        <button id="btn-atualizar" type="button">↻ Atualizar</button>
+      </div>
+    </div>
+  </header>
+
+  <p id="aviso-reserva" class="aviso" hidden>
+    Não consegui ler o status.json, então estou mostrando os dados embutidos de reserva.
+    Para atualizações em tempo real, inicie com <code>python server.py</code>.
+  </p>
+
+  <section class="resumo" aria-label="Resumo dos agentes">
+    <button type="button" class="resumo-item kpi-total" data-kpi-estado="todos">
+      <span class="kpi-icone" aria-hidden="true">🏢</span>
+      <span class="kpi-texto">
+        <span class="resumo-numero" id="resumo-total">0</span>
+        <span class="resumo-rotulo">Total</span>
+      </span>
+    </button>
+    <button type="button" class="resumo-item kpi-trabalhando" data-kpi-estado="trabalhando">
+      <span class="kpi-icone" aria-hidden="true">⚡</span>
+      <span class="kpi-texto">
+        <span class="resumo-numero" id="resumo-trabalhando">0</span>
+        <span class="resumo-rotulo">Trabalhando</span>
+      </span>
+    </button>
+    <button type="button" class="resumo-item kpi-aprovacao" data-kpi-estado="esperando_aprovacao">
+      <span class="kpi-icone" aria-hidden="true">⏳</span>
+      <span class="kpi-texto">
+        <span class="resumo-numero" id="resumo-aprovacao">0</span>
+        <span class="resumo-rotulo">Aprovação</span>
+      </span>
+    </button>
+    <button type="button" class="resumo-item kpi-concluido" data-kpi-estado="concluido">
+      <span class="kpi-icone" aria-hidden="true">✓</span>
+      <span class="kpi-texto">
+        <span class="resumo-numero" id="resumo-concluidos">0</span>
+        <span class="resumo-rotulo">Concluídos</span>
+      </span>
+    </button>
+    <button type="button" class="resumo-item kpi-bloqueado" data-kpi-estado="bloqueado">
+      <span class="kpi-icone" aria-hidden="true">🚨</span>
+      <span class="kpi-texto">
+        <span class="resumo-numero" id="resumo-bloqueado">0</span>
+        <span class="resumo-rotulo">Bloqueados</span>
+      </span>
+    </button>
+  </section>
+
+  <section class="barra-controles" aria-label="Painel do elevador e filtros">
+    <div class="navegacao-andares" role="group" aria-label="Selecionar andar do prédio">
+      <button type="button" class="btn-andar andar-predio ativo" data-visao="predio">
+        <span class="andar-medalha" aria-hidden="true">🏢</span>
+        <span class="andar-nome">Prédio</span>
+        <kbd class="atalho-tecla">Esc</kbd>
+      </button>
+      <button type="button" class="btn-andar andar-frutas" data-visao="frutas">
+        <span class="andar-medalha" aria-hidden="true">2º</span>
+        <span class="andar-nome">🍌 Frutas</span>
+        <span id="badge-andar-frutas" class="badge-andar">4</span>
+        <kbd class="atalho-tecla">2</kbd>
+      </button>
+      <button type="button" class="btn-andar andar-viewz" data-visao="viewz">
+        <span class="andar-medalha" aria-hidden="true">1º</span>
+        <span class="andar-nome">🎬 Viewz</span>
+        <span id="badge-andar-viewz" class="badge-andar">5</span>
+        <kbd class="atalho-tecla">1</kbd>
+      </button>
+      <button type="button" class="btn-andar andar-terreo" data-visao="terreo">
+        <span class="andar-medalha" aria-hidden="true">T</span>
+        <span class="andar-nome">☕ Coffee Break</span>
+        <span id="badge-andar-terreo" class="badge-andar">0</span>
+        <kbd class="atalho-tecla">0</kbd>
+      </button>
+    </div>
+
+    <div class="filtros-direita">
+      <label class="controle-inline" hidden>
+        <span>Andar</span>
+        <select id="filtro-time">
+          <option value="todos">Visão do Prédio</option>
+          <option value="frutas">2º Andar • Frutas</option>
+          <option value="viewz">1º Andar • Viewz</option>
+          <option value="terreo">Térreo • Coffee Break</option>
+        </select>
+      </label>
+      <label class="controle-inline controle-select">
+        <span aria-hidden="true">🔎</span>
+        <select id="filtro-estado" aria-label="Filtrar por estado">
+          <option value="todos">Todos os estados</option>
+          <option value="parado">Parado</option>
+          <option value="trabalhando">Trabalhando</option>
+          <option value="esperando_aprovacao">Esperando aprovação</option>
+          <option value="concluido">Concluído</option>
+          <option value="bloqueado">Bloqueado</option>
+        </select>
+      </label>
+      <button id="btn-bolhas" class="btn-secundario" type="button">💬 Bolhas: Compactas</button>
+    </div>
+  </section>
+
+  <section class="escritorio-layout" aria-label="Escritório animado dos agentes">
+    <div class="escritorio-palco-wrap">
+      <div class="escritorio-palco">
+        <button id="btn-voltar-predio" class="btn-voltar-predio" type="button" hidden>← Voltar ao prédio</button>
+        <canvas id="escritorio-canvas" aria-label="Mapa animado do prédio dos agentes"></canvas>
+        <div id="camada-bolhas" class="camada-bolhas modo-compacto visao-predio"></div>
+      </div>
+
+      <div id="barra-coffee-break" class="barra-coffee-break" hidden aria-label="Controles interativos do Coffee Break">
+        <span class="console-titulo">🎛️ Controles do Térreo</span>
+        <div class="console-botoes">
+          <button id="btn-tv-canal" type="button" class="btn-prop ativo">📺 TV: Lo-Fi Chill</button>
+          <button id="btn-som-estacao" type="button" class="btn-prop">🔇 Som: Desligado (Ligar Lo-Fi)</button>
+          <button id="btn-som-mudo" type="button" class="btn-prop" hidden>🔊 Volume</button>
+          <button id="btn-cafe-passar" type="button" class="btn-prop">☕ Passar café fresco</button>
+          <button id="btn-arcade" type="button" class="btn-prop ativo">🕹️ Arcade: Ligado</button>
+        </div>
+      </div>
+
+      <div class="legenda-escritorio">
+        <span><i class="legenda-ponto cor-trabalhando"></i> Trabalhando</span>
+        <span><i class="legenda-ponto cor-aprovacao"></i> Aprovação</span>
+        <span><i class="legenda-ponto cor-concluido"></i> Concluído</span>
+        <span><i class="legenda-ponto cor-parado"></i> Parado</span>
+        <span><i class="legenda-ponto cor-bloqueado"></i> Bloqueado</span>
+        <span id="legenda-dica" class="legenda-dica">Clique em um andar para entrar ou em um boneco para inspecionar</span>
+      </div>
+    </div>
+
+    <aside class="painel-lateral">
+      <section id="inspetor-agente" class="caixa-lateral inspetor-prancheta" aria-label="Inspetor do agente">
+        <div class="caixa-topo">
+          <h2>📋 Prancheta do Agente</h2>
+          <span id="inspetor-time" class="tag-time">--</span>
+        </div>
+
+        <div id="inspetor-vazio" class="inspetor-vazio">
+          Selecione um boneco ou bolha no prédio para ver detalhes e alterar o estado.
+        </div>
+
+        <div id="inspetor-conteudo" hidden>
+          <div class="inspetor-cabecalho">
+            <div id="inspetor-avatar" class="inspetor-avatar">?</div>
+            <div class="inspetor-id">
+              <h3 id="inspetor-nome">--</h3>
+              <span id="inspetor-selo" class="selo"><span class="ponto"></span><span id="inspetor-selo-texto">--</span></span>
+            </div>
+          </div>
+
+          <p id="inspetor-descricao" class="inspetor-descricao"></p>
+
+          <button id="btn-ir-andar" class="btn-ir-andar" type="button" hidden>
+            🚪 Entrar no andar deste agente
+          </button>
+
+          <button id="btn-aprovar" class="btn-aprovar" type="button" hidden>
+            ✓ Aprovar agora
+          </button>
+
+          <div class="acoes-rapidas-wrap">
+            <span class="rotulo-mini">Mudar estado rápido</span>
+            <div class="acoes-rapidas">
+              <button type="button" class="btn-estado est-trabalhando" data-mudar-estado="trabalhando">⚡ Trabalhando</button>
+              <button type="button" class="btn-estado est-esperando_aprovacao" data-mudar-estado="esperando_aprovacao">⏳ Aprovação</button>
+              <button type="button" class="btn-estado est-concluido" data-mudar-estado="concluido">✓ Concluído</button>
+              <button type="button" class="btn-estado est-parado" data-mudar-estado="parado">☕ Parado</button>
+              <button type="button" class="btn-estado est-bloqueado" data-mudar-estado="bloqueado">🚨 Bloqueado</button>
+            </div>
+          </div>
+
+          <form id="form-agente" class="form-agente">
+            <label>
+              <span>📌 Tarefa atual</span>
+              <textarea id="input-tarefa" rows="2" placeholder="O que este agente está fazendo agora..."></textarea>
+            </label>
+            <label>
+              <span>✨ Último resultado</span>
+              <textarea id="input-resultado" rows="2" placeholder="Resumo do último resultado entregue..."></textarea>
+            </label>
+            <div class="form-rodape">
+              <span id="inspetor-atualizacao" class="mini-data">--</span>
+              <button id="btn-salvar-agente" type="submit">💾 Salvar</button>
+            </div>
+            <p id="inspetor-feedback" class="inspetor-feedback" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="caixa-lateral feed-box" aria-label="Diário do estúdio">
+        <div class="caixa-topo">
+          <h2>✨ Diário do Estúdio</h2>
+          <span id="contador-feed" class="mini-badge">0</span>
+        </div>
+        <ul id="feed-atividades" class="feed-atividades">
+          <li class="feed-vazio">Aguardando atualizações dos agentes...</li>
+        </ul>
+      </section>
+    </aside>
+  </section>
+
+  <main>
+    <section class="time time-frutas" id="secao-frutas">
+      <div class="time-cabecalho">
+        <h2>🍌 2º Andar • Time das frutas</h2>
+        <p class="time-descricao">Canal dark: histórias originais com personagens fruta, do roteiro ao kit de postagem.</p>
+      </div>
+      <div class="grade" id="grade-frutas"></div>
+    </section>
+
+    <section class="time time-viewz" id="secao-viewz">
+      <div class="time-cabecalho">
+        <h2>🎬 1º Andar • Time dos cortes Viewz</h2>
+        <p class="time-descricao">Campanhas da Viewz Brazil: mineração, cortes diários, postagem, registro dos links e placar.</p>
+      </div>
+      <div class="grade" id="grade-viewz"></div>
+    </section>
+
+    <p id="sem-resultado" class="sem-resultado" hidden>Nenhum agente combina com os filtros escolhidos.</p>
+  </main>
+
+  <footer class="rodape">
+    <p>🌿 Atualização instantânea via Server-Sent Events (<code>python server.py</code>) com fallback automático de 2s para <code>status.json</code>. Clique em qualquer andar, gatinho, TV ou boneco para interagir.</p>
+  </footer>
+
+  <script src="seasons.js"></script>
+  <script src="sound.js"></script>
+  <script src="office.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

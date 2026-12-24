@@ -1,0 +1,95 @@
+{
+  "agentes": [
+    {
+      "descricao": "Estuda referências sem copiar ninguém, cria a história original e entrega o roteiro completo com gancho, falas, virada e final limpo.",
+      "estado": "concluido",
+      "funcao": "Estudo e roteiro",
+      "id": "estudo-roteiro",
+      "tarefaAtual": "Nenhuma tarefa em andamento",
+      "time": "frutas",
+      "ultimaAtualizacao": "2026-12-23T12:40:00-03:00",
+      "ultimoResultado": "Roteiro do episódio Caio banana e Dona Laranja entregue e aprovado para produção."
+    },
+    {
+      "descricao": "Gera as cenas no Google Flow da conta do Vitor, confere o custo em créditos antes de gerar e baixa os arquivos.",
+      "estado": "concluido",
+      "funcao": "Geração no Flow",
+      "id": "geracao-flow",
+      "tarefaAtual": "Nenhuma tarefa em andamento",
+      "time": "frutas",
+      "ultimaAtualizacao": "2026-12-23T21:55:00-03:00",
+      "ultimoResultado": "Cenas do Caio banana comprando e comendo banana geradas por 30 créditos, saldo em 950."
+    },
+    {
+      "descricao": "Monta o episódio, põe o texto de gancho e a legenda só de letras no meio da tela, sem barra, e fecha com o final limpo.",
+      "estado": "concluido",
+      "funcao": "Edição",
+      "id": "edicao",
+      "tarefaAtual": "Nenhuma tarefa em andamento",
+      "time": "frutas",
+      "ultimaAtualizacao": "2026-12-23T22:10:00-03:00",
+      "ultimoResultado": "Vídeo do Caio banana comprando e comendo banana entregue, 25 segundos, vertical."
+    },
+    {
+      "descricao": "Analisa o vídeo completo, aponta os defeitos com sinceridade e entrega capa, título, legenda, hashtags e passo a passo para postar.",
+      "estado": "parado",
+      "funcao": "Análise final e kit de postagem",
+      "id": "analise-final",
+      "tarefaAtual": "Aguardando o próximo episódio para analisar",
+      "time": "frutas",
+      "ultimaAtualizacao": "2026-12-23T14:58:00-03:00",
+      "ultimoResultado": "Episódio Caio banana diálogo entregue com kit de postagem, aguardando o Vitor ouvir e aprovar."
+    },
+    {
+      "descricao": "Confere a biblioteca das campanhas da Viewz, baixa o material oficial novo e avisa campanha nova, saldo baixo e prazo acabando.",
+      "estado": "concluido",
+      "funcao": "Mineração",
+      "id": "mineracao",
+      "tarefaAtual": "Rotina diária agendada para as manhãs",
+      "time": "viewz",
+      "ultimaAtualizacao": "2026-12-23T22:17:00-03:00",
+      "ultimoResultado": "Campanhas Get Worship e Amazon Prime aceitas e ativas, material oficial baixado."
+    },
+    {
+      "descricao": "Corta os vídeos verticais dentro das regras de cada campanha, na quantidade diária pedida, com gancho e legenda de postagem pronta.",
+      "estado": "concluido",
+      "funcao": "Edição de cortes",
+      "id": "edicao-cortes",
+      "tarefaAtual": "Aprovado pelo Vitor! Pronto para a próxima etapa.",
+      "time": "viewz",
+      "ultimaAtualizacao": "2026-12-23T23:24:28-03:00",
+      "ultimoResultado": "2 cortes da Amazon Prime e 2 cortes da Get Worship entregues com legendas de postagem."
+    },
+    {
+      "descricao": "Agenda e publica o lote aprovado no Instagram fr1t0_cortes e no TikTok e YouTube pelo Chrome logado, respeitando limite e intervalo.",
+      "estado": "parado",
+      "funcao": "Postagem",
+      "id": "postagem",
+      "tarefaAtual": "Aguardando aprovação dos cortes e login do TikTok e YouTube",
+      "time": "viewz",
+      "ultimaAtualizacao": "2026-12-23T22:49:00-03:00",
+      "ultimoResultado": "Nenhuma postagem feita ainda."
+    },
+    {
+      "descricao": "Depois que cada post publica, submete o link na aba de clips da campanha na Viewz e confirma se foi aceito.",
+      "estado": "parado",
+      "funcao": "Registro",
+      "id": "registro",
+      "tarefaAtual": "Aguardando as primeiras postagens publicarem",
+      "time": "viewz",
+      "ultimaAtualizacao": "2026-12-23T22:49:00-03:00",
+      "ultimoResultado": "Nenhum link submetido ainda."
+    },
+    {
+      "descricao": "Acompanha views, saldo e prazo das campanhas e manda o resumo do dia.",
+      "estado": "parado",
+      "funcao": "Placar",
+      "id": "placar",
+      "tarefaAtual": "Rotina diária agendada para as manhãs",
+      "time": "viewz",
+      "ultimaAtualizacao": "2026-12-23T22:49:00-03:00",
+      "ultimoResultado": "Campanha do Ciate encerrada em 23/12 às 20h sem cortes. Get Worship e Amazon Prime ativas."
+    }
+  ],
+  "atualizadoEm": "2026-12-23T23:24:28-03:00"
+}
