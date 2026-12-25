@@ -62,12 +62,12 @@
     },
     {
       "descricao": "Agenda e publica o lote aprovado no Instagram fr1t0_cortes e no TikTok e YouTube pelo Chrome logado, respeitando limite e intervalo.",
-      "estado": "parado",
+      "estado": "bloqueado",
       "funcao": "Postagem",
       "id": "postagem",
       "tarefaAtual": "Aguardando aprovação dos cortes e login do TikTok e YouTube",
       "time": "viewz",
-      "ultimaAtualizacao": "2026-12-24T21:05:57-03:00",
+      "ultimaAtualizacao": "2026-12-25T19:15:50-03:00",
       "ultimoResultado": "Nenhuma postagem feita ainda."
     },
     {
@@ -141,5 +141,5 @@
       "ultimoResultado": "Competição Fabio Porchat ativa até 16/01/2027."
     }
   ],
-  "atualizadoEm": "2026-12-25T19:15:38-03:00"
+  "atualizadoEm": "2026-12-25T19:15:50-03:00"
 }
