@@ -92,12 +92,12 @@
     },
     {
       "descricao": "Monitora a Clipfy League (Fabio Porchat, até 16/01/2027), baixa os trechos oficiais e acompanha o fechamento diário do ranking às 20h.",
-      "estado": "parado",
+      "estado": "trabalhando",
       "funcao": "Mineração de competições",
       "id": "clipfy-mineracao",
-      "tarefaAtual": "Aguardando início da rotina de mineração (ranking fecha às 20h)",
+      "tarefaAtual": "Minerando cortes da competicao Fabio Porchat (Clipfy League)",
       "time": "clipfy",
-      "ultimaAtualizacao": "2026-12-25T14:34:24-03:00",
+      "ultimaAtualizacao": "2026-12-25T14:51:34-03:00",
       "ultimoResultado": "Competição ativa configurada: Fabio Porchat • Clipfy League."
     },
     {
@@ -141,5 +141,5 @@
       "ultimoResultado": "Competição Fabio Porchat ativa até 16/01/2027."
     }
   ],
-  "atualizadoEm": "2026-12-25T14:34:24-03:00"
+  "atualizadoEm": "2026-12-25T14:51:34-03:00"
 }
