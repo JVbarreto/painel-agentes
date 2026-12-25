@@ -112,12 +112,12 @@
     },
     {
       "descricao": "Publica os cortes aprovados da Clipfy League nas redes configuradas respeitando os horários antes do fechamento diário às 20h.",
-      "estado": "parado",
+      "estado": "bloqueado",
       "funcao": "Postagem",
       "id": "clipfy-postagem",
       "tarefaAtual": "Aguardando cortes prontos para publicação",
       "time": "clipfy",
-      "ultimaAtualizacao": "2026-12-25T14:34:24-03:00",
+      "ultimaAtualizacao": "2026-12-25T16:01:08-03:00",
       "ultimoResultado": "Nenhuma postagem feita ainda."
     },
     {
@@ -141,5 +141,5 @@
       "ultimoResultado": "Competição Fabio Porchat ativa até 16/01/2027."
     }
   ],
-  "atualizadoEm": "2026-12-25T16:00:56-03:00"
+  "atualizadoEm": "2026-12-25T16:01:08-03:00"
 }
