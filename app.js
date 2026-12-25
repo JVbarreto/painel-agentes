@@ -43,7 +43,12 @@
     "edicao-cortes": "#3ddc84",
     "postagem": "#4da3ff",
     "registro": "#9b87f5",
-    "placar": "#00d2d3"
+    "placar": "#00d2d3",
+    "clipfy-mineracao": "#5ec4ff",
+    "clipfy-edicao-cortes": "#7ea6ff",
+    "clipfy-postagem": "#54d6d6",
+    "clipfy-registro-links": "#a792ff",
+    "clipfy-placar": "#f4be55"
   };
 
   // Dados de reserva, usados quando status.json não pode ser lido (ex.: abrindo do disco).
@@ -138,6 +143,56 @@
         time: "viewz",
         ultimaAtualizacao: "2026-12-23T22:49:00-03:00",
         ultimoResultado: "Campanha do Ciate encerrada em 23/12 às 20h sem cortes. Get Worship e Amazon Prime ativas."
+      },
+      {
+        descricao: "Monitora a Clipfy League (Fabio Porchat, até 16/01/2027), baixa os trechos oficiais e acompanha o fechamento diário do ranking às 20h.",
+        estado: "parado",
+        funcao: "Mineração de competições",
+        id: "clipfy-mineracao",
+        tarefaAtual: "Aguardando início da rotina de mineração (ranking fecha às 20h)",
+        time: "clipfy",
+        ultimaAtualizacao: "2026-12-25T14:22:00-03:00",
+        ultimoResultado: "Competição ativa configurada: Fabio Porchat • Clipfy League."
+      },
+      {
+        descricao: "Edita os cortes verticais da competição Fabio Porchat (Clipfy League) no padrão do canal, prontos para postagem antes das 20h.",
+        estado: "parado",
+        funcao: "Edição de cortes",
+        id: "clipfy-edicao-cortes",
+        tarefaAtual: "Aguardando material minerado para edição",
+        time: "clipfy",
+        ultimaAtualizacao: "2026-12-25T14:22:00-03:00",
+        ultimoResultado: "Nenhum corte editado ainda."
+      },
+      {
+        descricao: "Publica os cortes aprovados da Clipfy League nas redes configuradas respeitando os horários antes do fechamento diário às 20h.",
+        estado: "parado",
+        funcao: "Postagem",
+        id: "clipfy-postagem",
+        tarefaAtual: "Aguardando cortes prontos para publicação",
+        time: "clipfy",
+        ultimaAtualizacao: "2026-12-25T14:22:00-03:00",
+        ultimoResultado: "Nenhuma postagem feita ainda."
+      },
+      {
+        descricao: "Submete os links publicados na competição Fabio Porchat da Clipfy League antes do fechamento do ranking diário às 20h.",
+        estado: "parado",
+        funcao: "Registro de links",
+        id: "clipfy-registro-links",
+        tarefaAtual: "Aguardando links publicados para registrar",
+        time: "clipfy",
+        ultimaAtualizacao: "2026-12-25T14:22:00-03:00",
+        ultimoResultado: "Nenhum link registrado ainda."
+      },
+      {
+        descricao: "Acompanha o ranking diário da Clipfy League (fecha às 20h) e o desempenho dos cortes do Fabio Porchat até 16/01/2027.",
+        estado: "parado",
+        funcao: "Placar",
+        id: "clipfy-placar",
+        tarefaAtual: "Acompanhando ranking diário (fecha às 20h)",
+        time: "clipfy",
+        ultimaAtualizacao: "2026-12-25T14:22:00-03:00",
+        ultimoResultado: "Competição Fabio Porchat ativa até 16/01/2027."
       }
     ],
     atualizadoEm: "2026-12-23T22:49:00-03:00"
@@ -226,7 +281,7 @@
   }
 
   function corAvatarDe(agente) {
-    return CORES_AVATAR[agente.id] || (agente.time === "viewz" ? "#3ddc84" : "#ffd23f");
+    return CORES_AVATAR[agente.id] || (agente.time === "clipfy" ? "#5ec4ff" : agente.time === "viewz" ? "#3ddc84" : "#ffd23f");
   }
 
   function iniciaisDe(agente) {
@@ -300,7 +355,7 @@
       li.querySelector("button").addEventListener("click", function () {
         const alvo = agentesVisiveisAtivos().find(function (a) { return a.id === item.id; });
         if (alvo && visaoAtual !== "predio" && alvo.time !== visaoAtual) {
-          mudarVisao(alvo.time === "viewz" ? "viewz" : "frutas");
+          mudarVisao(alvo.time === "clipfy" ? "clipfy" : alvo.time === "viewz" ? "viewz" : "frutas");
         }
         selecionarAgente(item.id, true);
       });
@@ -402,7 +457,7 @@
   }
 
   function mudarVisao(novaVisao) {
-    const validas = ["predio", "frutas", "viewz", "terreo"];
+    const validas = ["predio", "frutas", "viewz", "clipfy", "terreo"];
     const alvo = validas.indexOf(novaVisao) >= 0 ? novaVisao : "predio";
     if (alvo !== visaoAtual) {
       const palco = document.querySelector(".escritorio-palco");
@@ -418,7 +473,7 @@
     escritorio.setVisao(visaoAtual);
 
     const lista = agentesVisiveisAtivos();
-    if (visaoAtual === "frutas" || visaoAtual === "viewz") {
+    if (visaoAtual === "frutas" || visaoAtual === "viewz" || visaoAtual === "clipfy") {
       const selecionado = lista.find(function (a) { return a.id === selecionadoId; });
       if (!selecionado || selecionado.time !== visaoAtual) {
         const doAndar = lista.filter(function (a) { return a.time === visaoAtual; });
@@ -434,7 +489,7 @@
     document.getElementById("btn-voltar-predio").hidden = visaoAtual === "predio";
     document.getElementById("legenda-dica").textContent =
       visaoAtual === "predio"
-        ? "Clique em um andar (2º, 1º ou Térreo) para entrar ou em um boneco para inspecionar"
+        ? "Clique em um andar (3º, 2º, 1º ou Térreo) para entrar ou em um boneco para inspecionar"
         : visaoAtual === "terreo"
           ? "Clique na TV, no Som, na Cafeteira ou no Arcade para interagir • Esc volta ao prédio"
           : "Clique em um boneco para inspecionar • Esc volta ao prédio";
@@ -444,11 +499,11 @@
   }
 
   function atualizarBadgesAndares(todos) {
-    ["frutas", "viewz"].forEach(function (time) {
+    ["frutas", "viewz", "clipfy"].forEach(function (time) {
       const el = document.getElementById("badge-andar-" + time);
       if (!el) return;
       const doAndar = todos.filter(function (a) {
-        return time === "viewz" ? a.time === "viewz" : a.time !== "viewz";
+        return a.time === time;
       });
       const bloq = doAndar.filter(function (a) { return a.estado === "bloqueado"; }).length;
       const aprov = doAndar.filter(function (a) { return a.estado === "esperando_aprovacao"; }).length;
@@ -550,7 +605,7 @@
         : visaoAtual === "terreo"
           ? lista.filter(function (a) { return a.estado === "parado" || a.estado === "concluido"; })
           : lista.filter(function (a) {
-              return visaoAtual === "viewz" ? a.time === "viewz" : a.time !== "viewz";
+              return a.time === visaoAtual;
             });
 
     const visiveis = lista.filter(function (a) {
@@ -568,16 +623,24 @@
 
     const gradeFrutas = document.getElementById("grade-frutas");
     const gradeViewz = document.getElementById("grade-viewz");
+    const gradeClipfy = document.getElementById("grade-clipfy");
     gradeFrutas.innerHTML = "";
     gradeViewz.innerHTML = "";
+    if (gradeClipfy) gradeClipfy.innerHTML = "";
 
     visiveis.forEach(function (a) {
-      const destino = a.time === "viewz" ? gradeViewz : gradeFrutas;
+      const destino = a.time === "clipfy" && gradeClipfy
+        ? gradeClipfy
+        : a.time === "viewz"
+          ? gradeViewz
+          : gradeFrutas;
       destino.appendChild(cartaoAgente(a));
     });
 
     document.getElementById("secao-frutas").hidden = gradeFrutas.children.length === 0;
     document.getElementById("secao-viewz").hidden = gradeViewz.children.length === 0;
+    const secaoClipfy = document.getElementById("secao-clipfy");
+    if (secaoClipfy && gradeClipfy) secaoClipfy.hidden = gradeClipfy.children.length === 0;
     document.getElementById("sem-resultado").hidden = visiveis.length !== 0;
 
     document.getElementById("resumo-total").textContent = escopoAndar.length;
@@ -610,7 +673,7 @@
 
     const estado = ROTULOS_ESTADO[agente.estado] ? agente.estado : "parado";
     document.getElementById("inspetor-time").textContent =
-      agente.time === "viewz" ? "Cortes Viewz" : "Time das frutas";
+      agente.time === "clipfy" ? "Arena Clipfy" : agente.time === "viewz" ? "Cortes Viewz" : "Time das frutas";
 
     const avatar = document.getElementById("inspetor-avatar");
     avatar.textContent = iniciaisDe(agente);
@@ -625,9 +688,12 @@
     document.getElementById("inspetor-descricao").textContent = agente.descricao || "";
     const btnIrAndar = document.getElementById("btn-ir-andar");
     btnIrAndar.hidden = visaoAtual !== "predio";
-    btnIrAndar.textContent = agente.time === "viewz"
-      ? "🚪 Entrar no 1º Andar (Viewz)"
-      : "🚪 Entrar no 2º Andar (Frutas)";
+    btnIrAndar.textContent =
+      agente.time === "clipfy"
+        ? "🚪 Entrar no 1º Andar (Clipfy)"
+        : agente.time === "viewz"
+          ? "🚪 Entrar no 2º Andar (Viewz)"
+          : "🚪 Entrar no 3º Andar (Frutas)";
     document.getElementById("btn-aprovar").hidden = estado !== "esperando_aprovacao";
 
     document.querySelectorAll("[data-mudar-estado]").forEach(function (btn) {
@@ -972,7 +1038,7 @@
 
   document.getElementById("filtro-time").addEventListener("change", function (ev) {
     const val = ev.target.value;
-    mudarVisao(val === "frutas" || val === "viewz" || val === "terreo" ? val : "predio");
+    mudarVisao(val === "frutas" || val === "viewz" || val === "clipfy" || val === "terreo" ? val : "predio");
   });
 
   document.getElementById("filtro-estado").addEventListener("change", function () {
@@ -1011,7 +1077,7 @@
   document.getElementById("btn-ir-andar").addEventListener("click", function () {
     const agente = agentesVisiveisAtivos().find(function (a) { return a.id === selecionadoId; });
     if (!agente) return;
-    mudarVisao(agente.time === "viewz" ? "viewz" : "frutas");
+    mudarVisao(agente.time === "clipfy" ? "clipfy" : agente.time === "viewz" ? "viewz" : "frutas");
   });
 
   document.addEventListener("keydown", function (ev) {
@@ -1019,10 +1085,12 @@
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (ev.key === "Escape") {
       mudarVisao("predio");
-    } else if (ev.key === "2") {
+    } else if (ev.key === "3") {
       mudarVisao("frutas");
-    } else if (ev.key === "1") {
+    } else if (ev.key === "2") {
       mudarVisao("viewz");
+    } else if (ev.key === "1") {
+      mudarVisao("clipfy");
     } else if (ev.key === "0" || ev.key === "t" || ev.key === "T") {
       mudarVisao("terreo");
     }

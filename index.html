@@ -22,7 +22,7 @@
       <div class="marca-icone" aria-hidden="true">🌿</div>
       <div class="topo-texto">
         <h1>Painel de Agentes</h1>
-        <p class="subtitulo">Estúdio em 3 andares • Canal dark, Viewz &amp; Coffee Break</p>
+        <p class="subtitulo">Estúdio em 4 andares • Canal dark, Viewz, Clipfy &amp; Coffee Break</p>
       </div>
     </div>
 
@@ -127,15 +127,21 @@
         <kbd class="atalho-tecla">Esc</kbd>
       </button>
       <button type="button" class="btn-andar andar-frutas" data-visao="frutas">
-        <span class="andar-medalha" aria-hidden="true">2º</span>
+        <span class="andar-medalha" aria-hidden="true">3º</span>
         <span class="andar-nome">🍌 Frutas</span>
         <span id="badge-andar-frutas" class="badge-andar">4</span>
-        <kbd class="atalho-tecla">2</kbd>
+        <kbd class="atalho-tecla">3</kbd>
       </button>
       <button type="button" class="btn-andar andar-viewz" data-visao="viewz">
-        <span class="andar-medalha" aria-hidden="true">1º</span>
+        <span class="andar-medalha" aria-hidden="true">2º</span>
         <span class="andar-nome">🎬 Viewz</span>
         <span id="badge-andar-viewz" class="badge-andar">5</span>
+        <kbd class="atalho-tecla">2</kbd>
+      </button>
+      <button type="button" class="btn-andar andar-clipfy" data-visao="clipfy">
+        <span class="andar-medalha" aria-hidden="true">1º</span>
+        <span class="andar-nome">🏆 Clipfy</span>
+        <span id="badge-andar-clipfy" class="badge-andar">5</span>
         <kbd class="atalho-tecla">1</kbd>
       </button>
       <button type="button" class="btn-andar andar-terreo" data-visao="terreo">
@@ -151,8 +157,9 @@
         <span>Andar</span>
         <select id="filtro-time">
           <option value="todos">Visão do Prédio</option>
-          <option value="frutas">2º Andar • Frutas</option>
-          <option value="viewz">1º Andar • Viewz</option>
+          <option value="frutas">3º Andar • Frutas</option>
+          <option value="viewz">2º Andar • Viewz</option>
+          <option value="clipfy">1º Andar • Clipfy</option>
           <option value="terreo">Térreo • Coffee Break</option>
         </select>
       </label>
@@ -173,7 +180,7 @@
 
   <section class="escritorio-layout" aria-label="Escritório animado dos agentes">
     <div class="escritorio-palco-wrap">
-      <div class="escritorio-palco">
+      <div class="escritorio-palco modo-predio">
         <button id="btn-voltar-predio" class="btn-voltar-predio" type="button" hidden>← Voltar ao prédio</button>
         <canvas id="escritorio-canvas" aria-label="Mapa animado do prédio dos agentes"></canvas>
         <div id="camada-bolhas" class="camada-bolhas modo-compacto visao-predio"></div>
@@ -274,7 +281,7 @@
   <main>
     <section class="time time-frutas" id="secao-frutas">
       <div class="time-cabecalho">
-        <h2>🍌 2º Andar • Time das frutas</h2>
+        <h2>🍌 3º Andar • Time das frutas</h2>
         <p class="time-descricao">Canal dark: histórias originais com personagens fruta, do roteiro ao kit de postagem.</p>
       </div>
       <div class="grade" id="grade-frutas"></div>
@@ -282,10 +289,18 @@
 
     <section class="time time-viewz" id="secao-viewz">
       <div class="time-cabecalho">
-        <h2>🎬 1º Andar • Time dos cortes Viewz</h2>
+        <h2>🎬 2º Andar • Time dos cortes Viewz</h2>
         <p class="time-descricao">Campanhas da Viewz Brazil: mineração, cortes diários, postagem, registro dos links e placar.</p>
       </div>
       <div class="grade" id="grade-viewz"></div>
+    </section>
+
+    <section class="time time-clipfy" id="secao-clipfy">
+      <div class="time-cabecalho">
+        <h2>🏆 1º Andar • Time Clipfy</h2>
+        <p class="time-descricao">Competição ativa: <strong>Fabio Porchat • Clipfy League</strong> (até 16 de janeiro de 2027) — ranking diário fecha às <strong>20h</strong>.</p>
+      </div>
+      <div class="grade" id="grade-clipfy"></div>
     </section>
 
     <p id="sem-resultado" class="sem-resultado" hidden>Nenhum agente combina com os filtros escolhidos.</p>

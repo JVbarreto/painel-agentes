@@ -549,6 +549,13 @@ textarea:focus-visible,
   box-shadow: 0 3px 0 #265c32, inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
+.btn-andar.andar-clipfy.ativo {
+  background: linear-gradient(180deg, #84d1ff 0%, #3c8fd1 100%);
+  border-color: #b8e3ff;
+  color: #0a1a2b;
+  box-shadow: 0 3px 0 #1d4f78, inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
 .btn-andar.andar-terreo.ativo {
   background: linear-gradient(180deg, #f5ba78 0%, #c27834 100%);
   border-color: #ffd3a0;
@@ -693,6 +700,10 @@ select option {
     inset 0 0 0 1px rgba(255, 224, 175, 0.16),
     0 20px 50px rgba(0, 0, 0, 0.56);
   transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.escritorio-palco.modo-predio {
+  aspect-ratio: 1200 / 860;
 }
 
 .escritorio-palco.trocando-andar {
@@ -1359,6 +1370,11 @@ main {
 .time-viewz .time-cabecalho {
   border-left-color: var(--salvia);
   background: linear-gradient(90deg, rgba(36, 48, 39, 0.92) 0%, rgba(24, 28, 24, 0.35) 100%);
+}
+
+.time-clipfy .time-cabecalho {
+  border-left-color: #6dc4ff;
+  background: linear-gradient(90deg, rgba(32, 44, 58, 0.92) 0%, rgba(20, 26, 34, 0.35) 100%);
 }
 
 .time h2 {

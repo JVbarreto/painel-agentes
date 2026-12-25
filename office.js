@@ -6,16 +6,18 @@
   "use strict";
 
   const WORLD_W = 1200;
-  const WORLD_H = 660;
+  const WORLD_H_PREDIO = 860;
+  const WORLD_H_ANDAR = 660;
   const CORREDOR_Y = 406;
 
   // Áreas clicáveis da fachada (visão "predio")
   const CAIXA_ANDAR_FRUTAS = { x: 118, y: 46, w: 1048, h: 188 };
   const CAIXA_ANDAR_VIEWZ = { x: 118, y: 246, w: 1048, h: 188 };
-  const CAIXA_ANDAR_TERREO = { x: 118, y: 446, w: 1048, h: 188 };
+  const CAIXA_ANDAR_CLIPFY = { x: 118, y: 446, w: 1048, h: 188 };
+  const CAIXA_ANDAR_TERREO = { x: 118, y: 646, w: 1048, h: 188 };
   const CAIXA_ELEVADOR_PORTA = { x: 28, y: 20, w: 62, h: 56 };
 
-  // Portal para o Térreo dentro dos andares 2º / 1º
+  // Portal para o Térreo dentro dos andares 3º / 2º / 1º
   const CAIXA_PORTAL_TERREO = { x: 24, y: 442, w: 552, h: 196 };
 
   // Objetos interativos clicáveis no Térreo ("visao === terreo")
@@ -25,6 +27,7 @@
   const PROP_ARCADE = { x: 890, y: 416, w: 250, h: 98 };
   const PROP_TV_FRUTAS = { x: 528, y: 100, w: 152, h: 86 };
   const PROP_TV_VIEWZ = { x: 726, y: 100, w: 152, h: 86 };
+  const PROP_TV_CLIPFY = { x: 726, y: 100, w: 152, h: 86 };
 
   const CANAIS_TV = [
     { id: "off", nome: "Desligada", icone: "⬛" },
@@ -89,18 +92,43 @@
       nomeCurto: "Placar", cor: "#63b5b5", corEscura: "#317373", cabelo: "#2f221a", pele: "#c88f68", acessorio: "gravata",
       mesaPredio: { x: 1020, y: 374 },
       mesaAndar: { x: 815, y: 324 }
+    },
+    "clipfy-mineracao": {
+      nomeCurto: "Mineração", cor: "#5ec4ff", corEscura: "#256d9c", cabelo: "#1f242c", pele: "#f2c6a0", acessorio: "viseira",
+      mesaPredio: { x: 210, y: 574 },
+      mesaAndar: { x: 200, y: 196 }
+    },
+    "clipfy-edicao-cortes": {
+      nomeCurto: "Cortes", cor: "#7ea6ff", corEscura: "#3a569e", cabelo: "#2b211b", pele: "#dda57a", acessorio: "fone",
+      mesaPredio: { x: 412, y: 602 },
+      mesaAndar: { x: 600, y: 196 }
+    },
+    "clipfy-postagem": {
+      nomeCurto: "Postagem", cor: "#54d6d6", corEscura: "#25757a", cabelo: "#1d1d24", pele: "#edc09c", acessorio: "bone",
+      mesaPredio: { x: 614, y: 574 },
+      mesaAndar: { x: 1000, y: 196 }
+    },
+    "clipfy-registro-links": {
+      nomeCurto: "Registro", cor: "#a792ff", corEscura: "#5c48a3", cabelo: "#2c1e16", pele: "#c88d63", acessorio: "oculos",
+      mesaPredio: { x: 816, y: 602 },
+      mesaAndar: { x: 385, y: 324 }
+    },
+    "clipfy-placar": {
+      nomeCurto: "Placar", cor: "#f4be55", corEscura: "#9e701e", cabelo: "#241d17", pele: "#e3b393", acessorio: "gravata",
+      mesaPredio: { x: 1020, y: 574 },
+      mesaAndar: { x: 815, y: 324 }
     }
   };
 
   // Slots do Térreo na fachada (máximo 4 em pausa simultânea no prédio)
   const SLOTS_TERREO_PREDIO = [
-    { x: 235, y: 574 },
-    { x: 470, y: 602 },
-    { x: 705, y: 574 },
-    { x: 940, y: 602 }
+    { x: 235, y: 774 },
+    { x: 470, y: 802 },
+    { x: 705, y: 774 },
+    { x: 940, y: 802 }
   ];
 
-  // 9 assentos espaçosos (sofás, poltronas e cadeiras de mesa) no Térreo completo
+  // 14 assentos espaçosos (sofás, poltronas e cadeiras de mesa) no Térreo completo
   const SLOTS_TERREO_ANDAR = [
     { x: 146, y: 326, assento: "sofa", cor: "#3b4d3f" },
     { x: 344, y: 356, assento: "poltrona", cor: "#9e533c" },
@@ -110,7 +138,12 @@
     { x: 215, y: 562, assento: "sofa", cor: "#6b5039" },
     { x: 485, y: 594, assento: "cadeira", cor: "#6e4628" },
     { x: 755, y: 562, assento: "poltrona", cor: "#a8772e" },
-    { x: 1018, y: 604, assento: "banqueta", cor: "#5c3b24" }
+    { x: 1018, y: 604, assento: "banqueta", cor: "#5c3b24" },
+    { x: 260, y: 462, assento: "poltrona", cor: "#3e586e" },
+    { x: 452, y: 478, assento: "cadeira", cor: "#6e4628" },
+    { x: 644, y: 462, assento: "poltrona", cor: "#7a4c3b" },
+    { x: 836, y: 478, assento: "cadeira", cor: "#6e4628" },
+    { x: 1122, y: 558, assento: "banqueta", cor: "#5c3b24" }
   ];
 
   const PONTOS_APROVACAO_ANDAR = [
@@ -129,6 +162,8 @@
   const MESAS_EXTRA_FRUTAS_ANDAR = [{ x: 318, y: 170 }, { x: 885, y: 170 }];
   const MESAS_EXTRA_VIEWZ_PREDIO = [{ x: 310, y: 354 }, { x: 512, y: 354 }, { x: 714, y: 354 }];
   const MESAS_EXTRA_VIEWZ_ANDAR = [{ x: 400, y: 196 }, { x: 800, y: 196 }, { x: 190, y: 324 }];
+  const MESAS_EXTRA_CLIPFY_PREDIO = [{ x: 310, y: 554 }, { x: 512, y: 554 }, { x: 714, y: 554 }];
+  const MESAS_EXTRA_CLIPFY_ANDAR = [{ x: 400, y: 196 }, { x: 800, y: 196 }, { x: 190, y: 324 }];
 
   const CORES_FALLBACK = ["#f4be55", "#76cf7e", "#6ea8d9", "#e5894f", "#d97b96", "#63b5b5", "#a992d6"];
   const PELE_FALLBACK = ["#f2c6a0", "#dda57a", "#c88d63", "#d6996f"];
@@ -180,7 +215,9 @@
   }
 
   function timeDe(agente) {
-    return agente.time === "viewz" ? "viewz" : "frutas";
+    if (agente.time === "viewz") return "viewz";
+    if (agente.time === "clipfy") return "clipfy";
+    return "frutas";
   }
 
   function podeIrParaCoffeeBreak(agente) {
@@ -237,7 +274,7 @@
       this.onInteracaoTerreo = (opcoes && opcoes.onInteracaoTerreo) || function () {};
       this.som = (opcoes && opcoes.somEngine) || null;
 
-      this.visao = "predio"; // "predio" | "frutas" | "viewz" | "terreo"
+      this.visao = "predio"; // "predio" | "frutas" | "viewz" | "clipfy" | "terreo"
       this.hoverAndar = null;
       this.hoverProp = null;
       this.hoverGato = null;
@@ -258,15 +295,21 @@
           timerEstado: 5, fasePasso: 1.4, fasePiscar: 3.1, piscando: false, pulo: 0, velPulo: 0, timerZ: 0.9, carinhoTimer: 0
         },
         {
+          id: "mochi", andar: "clipfy", nome: "Mochi", estilo: "frajola",
+          corpo: "#d8dee9", detalhe: "#5a6b82", barriga: "#f7f3eb", olhos: "#6dc4ff", coleira: "#6dc4ff",
+          x: 420, y: 614, alvoX: 760, alvoY: 614, dir: 1, pose: "andando",
+          timerEstado: 4.8, fasePasso: 2.1, fasePiscar: 2.5, piscando: false, pulo: 0, velPulo: 0, timerZ: 0.85, carinhoTimer: 0
+        },
+        {
           id: "cappuccino", andar: "terreo", nome: "Cappuccino", estilo: "siames",
           corpo: "#efe0c6", detalhe: "#6b4426", barriga: "#faf2e4", olhos: "#7abaff", coleira: "#d97c4a",
-          x: 600, y: 614, alvoX: 360, alvoY: 614, dir: -1, pose: "andando",
+          x: 600, y: 814, alvoX: 360, alvoY: 814, dir: -1, pose: "andando",
           timerEstado: 4.5, fasePasso: 2.7, fasePiscar: 1.7, piscando: false, pulo: 0, velPulo: 0, timerZ: 0.8, carinhoTimer: 0
         }
       ];
 
       this.tvCanalIdx = 1; // Começa no canal Lo-Fi Chill
-      this.tvCanalAndar = { frutas: 1, viewz: 1 }; // TVs animadas de cada andar começam em Lo-Fi Chill
+      this.tvCanalAndar = { frutas: 1, viewz: 1, clipfy: 1 }; // TVs animadas de cada andar começam em Lo-Fi Chill
       this.cafePreparando = 0;
       this.arcadeLigado = true;
       this.timerNota = 0;
@@ -291,7 +334,7 @@
       this.bolhasCompactas = true;
 
       this.larguraCss = WORLD_W;
-      this.alturaCss = WORLD_H;
+      this.alturaCss = WORLD_H_PREDIO;
       this.scaleX = 1;
       this.scaleY = 1;
       this.dpr = 1;
@@ -300,13 +343,14 @@
       this.ultimoFrame = performance.now();
       this.rafId = null;
       this.destruido = false;
-      this.extrasUsados = { frutas: 0, viewz: 0 };
+      this.extrasUsados = { frutas: 0, viewz: 0, clipfy: 0 };
 
       for (let i = 0; i < 8; i++) {
         this.vapores.push(this._novoVapor(i * 0.35));
       }
 
       this.camadaBolhas.classList.add("visao-predio");
+      this.palco.classList.add("modo-predio");
 
       this._resizeObserver = new ResizeObserver(() => this._ajustarTamanho());
       this._resizeObserver.observe(this.palco);
@@ -372,13 +416,13 @@
     }
 
     ciclarTVAndar(andar) {
-      if (andar !== "frutas" && andar !== "viewz") return this.ciclarTV();
+      if (andar !== "frutas" && andar !== "viewz" && andar !== "clipfy") return this.ciclarTV();
       this.tvCanalAndar[andar] = (this.tvCanalAndar[andar] + 1) % CANAIS_TV.length;
       const canal = CANAIS_TV[this.tvCanalAndar[andar]];
-      const box = andar === "frutas" ? PROP_TV_FRUTAS : PROP_TV_VIEWZ;
+      const box = andar === "frutas" ? PROP_TV_FRUTAS : andar === "viewz" ? PROP_TV_VIEWZ : PROP_TV_CLIPFY;
       if (this.som) this.som.tocarClickTV();
       this._emitirEmoji(box.x + box.w / 2, box.y + 38, "📺");
-      const rotulo = andar === "frutas" ? "2º Andar" : "1º Andar";
+      const rotulo = andar === "frutas" ? "3º Andar (Frutas)" : andar === "viewz" ? "2º Andar (Viewz)" : "1º Andar (Clipfy)";
       this._notificarInteracao("tv", "TV do " + rotulo + ": " + canal.icone + " " + canal.nome);
       return canal;
     }
@@ -441,14 +485,19 @@
       });
     }
 
+    _worldH() {
+      return this.visao === "predio" ? WORLD_H_PREDIO : WORLD_H_ANDAR;
+    }
+
     _ajustarTamanho() {
       const rect = this.palco.getBoundingClientRect();
       if (rect.width < 10 || rect.height < 10) return;
+      const wh = this._worldH();
       this.dpr = Math.min(window.devicePixelRatio || 1, 2);
       this.larguraCss = rect.width;
       this.alturaCss = rect.height;
       this.scaleX = rect.width / WORLD_W;
-      this.scaleY = rect.height / WORLD_H;
+      this.scaleY = rect.height / wh;
 
       const targetW = Math.round(rect.width * this.dpr);
       const targetH = Math.round(rect.height * this.dpr);
@@ -486,8 +535,8 @@
       const time = timeDe(agente);
       const idx = this.extrasUsados[time];
       this.extrasUsados[time] += 1;
-      const poolP = time === "viewz" ? MESAS_EXTRA_VIEWZ_PREDIO : MESAS_EXTRA_FRUTAS_PREDIO;
-      const poolA = time === "viewz" ? MESAS_EXTRA_VIEWZ_ANDAR : MESAS_EXTRA_FRUTAS_ANDAR;
+      const poolP = time === "viewz" ? MESAS_EXTRA_VIEWZ_PREDIO : time === "clipfy" ? MESAS_EXTRA_CLIPFY_PREDIO : MESAS_EXTRA_FRUTAS_PREDIO;
+      const poolA = time === "viewz" ? MESAS_EXTRA_VIEWZ_ANDAR : time === "clipfy" ? MESAS_EXTRA_CLIPFY_ANDAR : MESAS_EXTRA_FRUTAS_ANDAR;
       const baseP = poolP[idx % poolP.length];
       const baseA = poolA[idx % poolA.length];
       return {
@@ -574,7 +623,7 @@
     }
 
     setVisao(novaVisao) {
-      const validas = ["predio", "frutas", "viewz", "terreo"];
+      const validas = ["predio", "frutas", "viewz", "clipfy", "terreo"];
       const valida = validas.indexOf(novaVisao) >= 0 ? novaVisao : "predio";
       if (valida === this.visao) return;
       this.visao = valida;
@@ -586,6 +635,8 @@
 
       this.camadaBolhas.classList.toggle("visao-predio", valida === "predio");
       this.camadaBolhas.classList.toggle("visao-andar", valida !== "predio");
+      this.palco.classList.toggle("modo-predio", valida === "predio");
+      this._ajustarTamanho();
 
       this.personagens.forEach((p) => {
         p.filaRota = [];
@@ -882,6 +933,7 @@
       if (this.visao === "predio") {
         if (dentroCaixa(pt.x, pt.y, CAIXA_ANDAR_FRUTAS)) this.hoverAndar = "frutas";
         else if (dentroCaixa(pt.x, pt.y, CAIXA_ANDAR_VIEWZ)) this.hoverAndar = "viewz";
+        else if (dentroCaixa(pt.x, pt.y, CAIXA_ANDAR_CLIPFY)) this.hoverAndar = "clipfy";
         else if (dentroCaixa(pt.x, pt.y, CAIXA_ANDAR_TERREO)) this.hoverAndar = "terreo";
       } else {
         if (dentroCaixa(pt.x, pt.y, CAIXA_ELEVADOR_PORTA)) this.hoverAndar = "elevador";
@@ -893,7 +945,7 @@
           else if (dentroCaixa(pt.x, pt.y, PROP_CAFE)) this.hoverProp = "cafe";
           else if (dentroCaixa(pt.x, pt.y, PROP_ARCADE)) this.hoverProp = "arcade";
         } else {
-          const tvAndar = this.visao === "frutas" ? PROP_TV_FRUTAS : PROP_TV_VIEWZ;
+          const tvAndar = this.visao === "frutas" ? PROP_TV_FRUTAS : this.visao === "viewz" ? PROP_TV_VIEWZ : PROP_TV_CLIPFY;
           if (dentroCaixa(pt.x, pt.y, tvAndar)) this.hoverProp = "tv_andar";
           else if (dentroCaixa(pt.x, pt.y, CAIXA_PORTAL_TERREO)) this.hoverProp = "ir_terreo";
         }
@@ -919,6 +971,7 @@
       if (this.visao === "predio") {
         if (dentroCaixa(pt.x, pt.y, CAIXA_ANDAR_FRUTAS)) this.onSelectFloor("frutas");
         else if (dentroCaixa(pt.x, pt.y, CAIXA_ANDAR_VIEWZ)) this.onSelectFloor("viewz");
+        else if (dentroCaixa(pt.x, pt.y, CAIXA_ANDAR_CLIPFY)) this.onSelectFloor("clipfy");
         else if (dentroCaixa(pt.x, pt.y, CAIXA_ANDAR_TERREO)) this.onSelectFloor("terreo");
         return;
       }
@@ -939,7 +992,7 @@
         else if (dentroCaixa(pt.x, pt.y, PROP_CAFE)) this.passarCafe();
         else if (dentroCaixa(pt.x, pt.y, PROP_ARCADE)) this.alternarArcade();
       } else {
-        const tvAndar = this.visao === "frutas" ? PROP_TV_FRUTAS : PROP_TV_VIEWZ;
+        const tvAndar = this.visao === "frutas" ? PROP_TV_FRUTAS : this.visao === "viewz" ? PROP_TV_VIEWZ : PROP_TV_CLIPFY;
         if (dentroCaixa(pt.x, pt.y, tvAndar)) this.ciclarTVAndar(this.visao);
         else if (dentroCaixa(pt.x, pt.y, CAIXA_PORTAL_TERREO)) this.onSelectFloor("terreo");
       }
@@ -949,7 +1002,7 @@
       const rect = this.canvas.getBoundingClientRect();
       return {
         x: ((e.clientX - rect.left) / rect.width) * WORLD_W,
-        y: ((e.clientY - rect.top) / rect.height) * WORLD_H
+        y: ((e.clientY - rect.top) / rect.height) * this._worldH()
       };
     }
 
@@ -975,7 +1028,8 @@
       if (this.visao === "predio") {
         if (g.andar === "frutas") return { x: 350, y: 214 };
         if (g.andar === "viewz") return { x: 520, y: 414 };
-        return { x: 600, y: 614 };
+        if (g.andar === "clipfy") return { x: 420, y: 614 };
+        return { x: 600, y: 814 };
       }
       if (this.visao === "terreo") return { x: 380, y: 428 };
       return { x: 340, y: 406 };
@@ -996,9 +1050,15 @@
             caixa: { x: 1038, y: 400, w: 90, h: 32 }, corCama: "#4d6953"
           };
         }
+        if (andar === "clipfy") {
+          return {
+            cama: { x: 1062, y: 618 }, agua: { x: 1092, y: 622 }, comida: { x: 1110, y: 622 },
+            caixa: { x: 1038, y: 600, w: 90, h: 32 }, corCama: "#3f5d7a"
+          };
+        }
         return {
-          cama: { x: 1062, y: 618 }, agua: { x: 1092, y: 622 }, comida: { x: 1110, y: 622 },
-          caixa: { x: 1038, y: 600, w: 90, h: 32 }, corCama: "#8c5e3a"
+          cama: { x: 1062, y: 818 }, agua: { x: 1092, y: 822 }, comida: { x: 1110, y: 822 },
+          caixa: { x: 1038, y: 800, w: 90, h: 32 }, corCama: "#8c5e3a"
         };
       }
       if (v === "terreo") {
@@ -1009,7 +1069,7 @@
       }
       return {
         cama: { x: 1068, y: 406 }, agua: { x: 1110, y: 412 }, comida: { x: 1134, y: 412 },
-        caixa: { x: 1036, y: 382, w: 120, h: 48 }, corCama: v === "frutas" ? "#b56945" : "#4d6953"
+        caixa: { x: 1036, y: 382, w: 120, h: 48 }, corCama: v === "frutas" ? "#b56945" : v === "clipfy" ? "#3f5d7a" : "#4d6953"
       };
     }
 
@@ -1052,7 +1112,7 @@
       }
       g.alvoTipo = "passeio";
       if (this.visao === "predio") {
-        const baseY = g.andar === "frutas" ? 216 : g.andar === "viewz" ? 416 : 616;
+        const baseY = g.andar === "frutas" ? 216 : g.andar === "viewz" ? 416 : g.andar === "clipfy" ? 616 : 816;
         g.alvoX = 165 + Math.random() * 870;
         g.alvoY = baseY + (Math.random() - 0.5) * 10;
         return;
@@ -1209,7 +1269,8 @@
       const somEst = this._somEstado();
 
       let alvoElevY = 112;
-      if (this.hoverAndar === "terreo" || this.visao === "terreo") alvoElevY = 510;
+      if (this.hoverAndar === "terreo" || this.visao === "terreo") alvoElevY = 710;
+      else if (this.hoverAndar === "clipfy" || this.visao === "clipfy") alvoElevY = 510;
       else if (this.hoverAndar === "viewz" || this.visao === "viewz") alvoElevY = 310;
       this.elevadorY += (alvoElevY - this.elevadorY) * Math.min(1, dt * 6.5);
 
@@ -1237,7 +1298,7 @@
               tipo: "nota",
               texto: "♪",
               x: 1020 + (Math.random() - 0.5) * 40,
-              y: 500,
+              y: 700,
               vx: (Math.random() - 0.5) * 16,
               vy: -22,
               tam: 12,
@@ -1386,8 +1447,8 @@
             if (!p.visitaQuadro) {
               p.visitaQuadro = true;
               p.velocidade = 78;
-              const propX = this.visao === "viewz" ? 815 + (Math.random() - 0.5) * 50 : 175 + (Math.random() - 0.5) * 30;
-              const propY = this.visao === "viewz" ? 132 : 138;
+              const propX = (this.visao === "viewz" || this.visao === "clipfy") ? 815 + (Math.random() - 0.5) * 50 : 175 + (Math.random() - 0.5) * 30;
+              const propY = (this.visao === "viewz" || this.visao === "clipfy") ? 132 : 138;
               this._definirDestino(p, propX, propY);
               p.timerComportamento = 3.2 + Math.random() * 1.8;
             } else {
@@ -1430,10 +1491,11 @@
     }
 
     _novaParticulaClima(tipo, aleatorioY) {
+      const wh = this._worldH();
       const x = tipo === "baloes"
         ? (Math.random() < 0.5 ? 20 + Math.random() * 68 : WORLD_W - 88 + Math.random() * 68)
         : Math.random() * WORLD_W;
-      const y = aleatorioY ? Math.random() * WORLD_H : (tipo === "brasas" || tipo === "baloes" ? WORLD_H + 16 : -14);
+      const y = aleatorioY ? Math.random() * wh : (tipo === "brasas" || tipo === "baloes" ? wh + 16 : -14);
       const paletaConfete = ["#ff6b9d", "#ffca57", "#4ad6b8", "#8c7aff", "#66d98c"];
       const paletaPastel = ["#f7b5ca", "#b9e8d3", "#fbe29f", "#c9c4f7"];
       return {
@@ -1464,13 +1526,14 @@
     _atualizarClimaEvento(dt) {
       const tipo = this.evento && this.evento.particula;
       if (!tipo) return;
+      const wh = this._worldH();
       for (let i = 0; i < this.particulasClima.length; i++) {
         const pt = this.particulasClima[i];
         if (tipo === "fogos" || tipo === "estrelas") {
           pt.vida -= dt;
           if (pt.vida <= 0) {
             pt.x = 60 + Math.random() * (WORLD_W - 120);
-            pt.y = tipo === "fogos" ? 26 + Math.random() * 150 : 20 + Math.random() * (WORLD_H - 40);
+            pt.y = tipo === "fogos" ? 26 + Math.random() * 150 : 20 + Math.random() * (wh - 40);
             pt.maxVida = 1.4 + Math.random() * 1.4;
             pt.vida = pt.maxVida;
           }
@@ -1478,7 +1541,7 @@
         }
         pt.x += (pt.vx + Math.sin(this.tempo * 1.4 + pt.fase) * (tipo === "morcegos" ? 12 : 8)) * dt;
         pt.y += (tipo === "morcegos" ? Math.sin(this.tempo * 3.5 + pt.fase) * 14 : pt.vy) * dt;
-        const foraBaixo = pt.y > WORLD_H + 18;
+        const foraBaixo = pt.y > wh + 18;
         const foraCima = pt.y < -26;
         const foraLado = pt.x < -30 || pt.x > WORLD_W + 30;
         if ((pt.vy > 0 && foraBaixo) || (pt.vy < 0 && foraCima) || foraLado) {
@@ -2040,17 +2103,18 @@
 
     _desenhar() {
       const ctx = this.ctx;
+      const wh = this._worldH();
       ctx.save();
       ctx.setTransform(this.scaleX * this.dpr, 0, 0, this.scaleY * this.dpr, 0, 0);
 
       // Fundo exterior dinâmico conforme o horário do dia e estação
       const per = this.periodoDia || { exterior: ["#0e1421", "#17202e", "#16110e"], estrelas: 0.6, ambiente: "rgba(14, 20, 38, 0.06)" };
-      const sky = ctx.createLinearGradient(0, 0, 0, WORLD_H);
+      const sky = ctx.createLinearGradient(0, 0, 0, wh);
       sky.addColorStop(0, per.exterior[0]);
       sky.addColorStop(0.65, per.exterior[1]);
       sky.addColorStop(1, per.exterior[2]);
       ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+      ctx.fillRect(0, 0, WORLD_W, wh);
 
       // Estrelas discretas nas bordas do céu exterior (noite/crepúsculo)
       if (per.estrelas > 0) {
@@ -2079,7 +2143,7 @@
       // Véu sutil de iluminação ambiente conforme horário local
       if (per.ambiente) {
         ctx.fillStyle = per.ambiente;
-        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+        ctx.fillRect(0, 0, WORLD_W, wh);
       }
 
       this._desenharDecorEvento(ctx);
@@ -2113,17 +2177,17 @@
     }
 
     // =========================================================================
-    // 1. VISÃO DO PRÉDIO (3 ANDARES EM ESTILO CABANA/ESTÚDIO DE MADEIRA)
+    // 1. VISÃO DO PRÉDIO (4 ANDARES EM ESTILO CABANA/ESTÚDIO DE MADEIRA)
     // =========================================================================
     _desenharVisaoPredio(ctx) {
       // Pinheiros laterais coloridos conforme a estação do ano
       const est = this.estacao || { id: "verao", arvores: ["#265436", "#377548", "#4d9158"] };
-      [[10, 480], [22, 420], [1182, 440], [1192, 500]].forEach((t, idx) => {
+      [[10, 680], [22, 620], [1182, 640], [1192, 700]].forEach((t, idx) => {
         ctx.fillStyle = est.arvores[idx % est.arvores.length];
         ctx.beginPath();
         ctx.moveTo(t[0], t[1] - 110);
-        ctx.lineTo(t[0] - 26, 650);
-        ctx.lineTo(t[0] + 26, 650);
+        ctx.lineTo(t[0] - 26, 850);
+        ctx.lineTo(t[0] + 26, 850);
         ctx.closePath();
         ctx.fill();
         if (est.id === "inverno") {
@@ -2144,7 +2208,7 @@
       });
 
       // Corpo estrutural do prédio (nogueira escura / bronze)
-      arredondarRet(ctx, 32, 42, 1138, 594, 12);
+      arredondarRet(ctx, 32, 42, 1138, 794, 12);
       ctx.fillStyle = "#231a13";
       ctx.fill();
       ctx.strokeStyle = "#5c422c";
@@ -2167,10 +2231,10 @@
       ctx.fillStyle = "#ffca6a";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("🌿 HQ AGENTES IA  •  ESTÚDIO DE MADEIRA  •  3 ANDARES", 600, 27);
+      ctx.fillText("🌿 HQ AGENTES IA  •  ESTÚDIO DE MADEIRA  •  4 ANDARES", 600, 27);
 
       // Elevador panorâmico em madeira & latão
-      arredondarRet(ctx, 38, 46, 72, 588, 8);
+      arredondarRet(ctx, 38, 46, 72, 788, 8);
       ctx.fillStyle = "#19130e";
       ctx.fill();
       ctx.strokeStyle = "#5e432c";
@@ -2180,35 +2244,37 @@
       ctx.strokeStyle = "rgba(255, 216, 152, 0.2)";
       ctx.beginPath();
       ctx.moveTo(64, 52);
-      ctx.lineTo(64, 628);
+      ctx.lineTo(64, 828);
       ctx.moveTo(84, 52);
-      ctx.lineTo(84, 628);
+      ctx.lineTo(84, 828);
       ctx.stroke();
 
       ctx.font = "800 10.5px 'Segoe UI', system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.fillStyle = this.hoverAndar === "frutas" ? "#ffca6a" : "#b09a82";
-      ctx.fillText("2º", 74, 66);
+      ctx.fillText("3º", 74, 66);
       ctx.fillStyle = this.hoverAndar === "viewz" ? "#76cf7e" : "#b09a82";
-      ctx.fillText("1º", 74, 266);
+      ctx.fillText("2º", 74, 266);
+      ctx.fillStyle = this.hoverAndar === "clipfy" ? "#6dc4ff" : "#b09a82";
+      ctx.fillText("1º", 74, 466);
       ctx.fillStyle = this.hoverAndar === "terreo" ? "#e5a35c" : "#b09a82";
-      ctx.fillText("T", 74, 466);
+      ctx.fillText("T", 74, 666);
 
       // Cabine iluminada quente
       arredondarRet(ctx, 47, this.elevadorY, 54, 56, 7);
       ctx.fillStyle = "#2e2218";
       ctx.fill();
-      ctx.strokeStyle = this.elevadorY > 400 ? "#e5a35c" : this.elevadorY > 220 ? "#76cf7e" : "#ffca6a";
+      ctx.strokeStyle = this.elevadorY > 600 ? "#e5a35c" : this.elevadorY > 410 ? "#6dc4ff" : this.elevadorY > 220 ? "#76cf7e" : "#ffca6a";
       ctx.lineWidth = 2;
       ctx.stroke();
       ctx.fillStyle = "rgba(255, 224, 150, 0.28)";
       ctx.fillRect(54, this.elevadorY + 9, 40, 32);
 
-      // 2º Andar — Frutas (parede creme-taupe quente + prateleiras + janelas floresta)
+      // 3º Andar — Frutas (parede creme-taupe quente + prateleiras + janelas floresta)
       this._desenharAndarFachada(
         ctx, CAIXA_ANDAR_FRUTAS, "frutas",
-        "2º ANDAR • 🍌 ESTÚDIO FRUTAS", "Canal dark",
-        "rgba(255, 202, 102, 1)", "#463729", "#5c3d24", "Entrar no 2º Andar →"
+        "3º ANDAR • 🍌 ESTÚDIO FRUTAS", "Canal dark",
+        "rgba(255, 202, 102, 1)", "#463729", "#5c3d24", "Entrar no 3º Andar →"
       );
       this._desenharJanelaFloresta(ctx, 134, 82, 58, 72, false);
       this._desenharPrateleiraFlutuante(ctx, 290, 104, 128, true, 0.5);
@@ -2226,11 +2292,11 @@
       ctx.fillStyle = "#6e4d32";
       ctx.fillRect(114, 234, 1054, 2);
 
-      // 1º Andar — Viewz (parede verde-sálvia da foto do meio + madeira nogueira!)
+      // 2º Andar — Viewz (parede verde-sálvia da foto do meio + madeira nogueira!)
       this._desenharAndarFachada(
         ctx, CAIXA_ANDAR_VIEWZ, "viewz",
-        "1º ANDAR • 🎬 CENTRAL VIEWZ", "Cortes diários",
-        "rgba(118, 207, 126, 1)", "#324036", "#543822", "Entrar no 1º Andar →"
+        "2º ANDAR • 🎬 CENTRAL VIEWZ", "Cortes diários",
+        "rgba(118, 207, 126, 1)", "#324036", "#543822", "Entrar no 2º Andar →"
       );
       this._desenharJanelaFloresta(ctx, 132, 282, 58, 70, false);
       this._desenharHexPlanters(ctx, 294, 294);
@@ -2248,6 +2314,28 @@
       ctx.fillStyle = "#6e4d32";
       ctx.fillRect(114, 434, 1054, 2);
 
+      // 1º Andar — Clipfy (parede azul-ardósia + madeira nogueira + competição ativa!)
+      this._desenharAndarFachada(
+        ctx, CAIXA_ANDAR_CLIPFY, "clipfy",
+        "1º ANDAR • 🏆 ARENA CLIPFY", "Fabio Porchat • Clipfy League • até 16/01/2027 • ranking fecha às 20h",
+        "rgba(109, 196, 255, 1)", "#2c3747", "#543822", "Entrar no 1º Andar →"
+      );
+      this._desenharJanelaFloresta(ctx, 132, 482, 58, 70, false);
+      this._desenharHexPlanters(ctx, 294, 494);
+      this._desenharPrateleiraFlutuante(ctx, 480, 504, 146, true, 4.7);
+      this._desenharPrateleiraFlutuante(ctx, 730, 504, 130, true, 5.4);
+      this._desenharTVParede(ctx, { x: 882, y: 482, w: 92, h: 46 }, CANAIS_TV[this.tvCanalAndar.clipfy], false, true);
+      this._desenharJanelaFloresta(ctx, 1086, 482, 60, 70, false);
+      this._desenharMonstera(ctx, 150, 604, 0.85);
+      this._desenharCantinhoGato(ctx, this._cantinhoGatoPos("clipfy", "predio"), 0.78, false);
+      this._desenharMonstera(ctx, 1144, 604, 0.82);
+
+      // Laje de nogueira 3
+      ctx.fillStyle = "#3a2719";
+      ctx.fillRect(114, 634, 1054, 12);
+      ctx.fillStyle = "#6e4d32";
+      ctx.fillRect(114, 634, 1054, 2);
+
       // Térreo — Coffee Break Compartilhado (madeira quente + terracota + TV + som + café)
       const somEst = this._somEstado();
       const canalTV = CANAIS_TV[this.tvCanalIdx];
@@ -2258,40 +2346,40 @@
         "rgba(232, 168, 98, 1)", "#3c2e24", "#5c3b24", "Entrar no Térreo →"
       );
 
-      this._desenharJanelaFloresta(ctx, 520, 484, 160, 62, false);
-      this._desenharPrateleiraFlutuante(ctx, 290, 502, 130, true, 5.1);
-      this._desenharPrateleiraFlutuante(ctx, 770, 502, 130, true, 6.0);
+      this._desenharJanelaFloresta(ctx, 520, 684, 160, 62, false);
+      this._desenharPrateleiraFlutuante(ctx, 290, 702, 130, true, 5.1);
+      this._desenharPrateleiraFlutuante(ctx, 770, 702, 130, true, 6.0);
 
       // Mini TV animada em moldura de madeira no Térreo
-      this._desenharTVParede(ctx, { x: 132, y: 484, w: 92, h: 46 }, CANAIS_TV[this.tvCanalIdx], false, true);
+      this._desenharTVParede(ctx, { x: 132, y: 684, w: 92, h: 46 }, CANAIS_TV[this.tvCanalIdx], false, true);
 
       // Mini caixas de som de madeira pulsantes
       const beat = this.som ? this.som.getNivelBatida() : 0;
       [996, 1028].forEach((sx) => {
-        arredondarRet(ctx, sx, 488, 22, 36, 3);
+        arredondarRet(ctx, sx, 688, 22, 36, 3);
         ctx.fillStyle = "#2e2016";
         ctx.fill();
         ctx.strokeStyle = "#7a5132";
         ctx.stroke();
         ctx.fillStyle = somEst.tocando && !somEst.mudo ? "#ffca6a" : "#5e4a38";
         ctx.beginPath();
-        ctx.arc(sx + 11, 509, 4.5 + beat * 2.5, 0, Math.PI * 2);
+        ctx.arc(sx + 11, 709, 4.5 + beat * 2.5, 0, Math.PI * 2);
         ctx.fill();
       });
 
       // Mini balcão de café
-      arredondarRet(ctx, 1076, 496, 72, 28, 5);
+      arredondarRet(ctx, 1076, 696, 72, 28, 5);
       ctx.fillStyle = "#6e4628";
       ctx.fill();
       ctx.fillStyle = "#b8b0a4";
-      ctx.fillRect(1098, 484, 28, 18);
+      ctx.fillRect(1098, 684, 28, 18);
 
       this._desenharCantinhoGato(ctx, this._cantinhoGatoPos("terreo", "predio"), 0.78, false);
 
       // Calçada / deque de madeira
-      this._desenharPisoMadeira(ctx, 0, 634, WORLD_W, 26, "#2c1e14", "rgba(0,0,0,0.35)");
+      this._desenharPisoMadeira(ctx, 0, 834, WORLD_W, 26, "#2c1e14", "rgba(0,0,0,0.35)");
 
-      // Mesas criador dos agentes que estão nos andares 2º e 1º
+      // Mesas criador dos agentes que estão nos andares 3º, 2º e 1º
       this.personagens.forEach((p, id) => {
         if (!p.noTerreoPredio) {
           this._desenharMesaCriador(ctx, p, id, p.perfil.mesaPredio, false, true);
@@ -3081,41 +3169,50 @@
 
     _desenharVisaoAndar(ctx, time) {
       const ehViewz = time === "viewz";
-      const corAcento = ehViewz ? "rgba(118, 207, 126, 1)" : "rgba(255, 202, 102, 1)";
-      const corBorda = ehViewz ? "rgba(118, 207, 126, 0.38)" : "rgba(255, 202, 102, 0.38)";
+      const ehClipfy = time === "clipfy";
+      const corAcento = ehClipfy ? "rgba(109, 196, 255, 1)" : ehViewz ? "rgba(118, 207, 126, 1)" : "rgba(255, 202, 102, 1)";
+      const corBorda = ehClipfy ? "rgba(109, 196, 255, 0.4)" : ehViewz ? "rgba(118, 207, 126, 0.38)" : "rgba(255, 202, 102, 0.38)";
       const stats = this._contarEstados(time);
 
       arredondarRet(ctx, 24, 18, 1152, 58, 12);
-      ctx.fillStyle = ehViewz ? "#243027" : "#2b2119";
+      ctx.fillStyle = ehClipfy ? "#1e2733" : ehViewz ? "#243027" : "#2b2119";
       ctx.fill();
       ctx.strokeStyle = corBorda;
       ctx.lineWidth = 1.6;
       ctx.stroke();
 
-      this._desenharPortaElevador(ctx, ehViewz ? "1º ↕" : "2º ↓");
+      this._desenharPortaElevador(ctx, ehClipfy ? "1º ↕" : ehViewz ? "2º ↕" : "3º ↓");
 
       ctx.font = "800 17px 'Segoe UI', system-ui, sans-serif";
       ctx.fillStyle = corAcento;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillText(
-        ehViewz ? "1º ANDAR • 🎬 CENTRAL VIEWZ — CORTES" : "2º ANDAR • 🍌 ESTÚDIO FRUTAS — CANAL DARK",
+        ehClipfy
+          ? "1º ANDAR • 🏆 ARENA CLIPFY — COMPETIÇÕES"
+          : ehViewz
+            ? "2º ANDAR • 🎬 CENTRAL VIEWZ — CORTES"
+            : "3º ANDAR • 🍌 ESTÚDIO FRUTAS — CANAL DARK",
         102, 38
       );
 
       ctx.font = "600 11.5px 'Segoe UI', system-ui, sans-serif";
       ctx.fillStyle = "#cfc0ac";
-      const sub = ehViewz ? "Fluxo: Mineração → Cortes → Postagem → Registro → Placar   •   " : "Fluxo: Roteiro → Flow → Edição → Análise & Kit   •   ";
+      const sub = ehClipfy
+        ? "🏆 Fabio Porchat • Clipfy League • até 16 de janeiro de 2027 • ranking diário fecha às 20h   •   "
+        : ehViewz
+          ? "Fluxo: Mineração → Cortes → Postagem → Registro → Placar   •   "
+          : "Fluxo: Roteiro → Flow → Edição → Análise & Kit   •   ";
       ctx.fillText(sub + stats.trabalhando + " trabalhando  |  " + stats.esperando_aprovacao + " aprovação  |  " + stats.concluido + " concluído(s)", 102, 58);
 
       // Área de produção principal com parede da referência + piso de madeira nogueira
       arredondarRet(ctx, 24, 84, 1152, 288, 14);
-      ctx.fillStyle = ehViewz ? "#334237" : "#4a3a2b";
+      ctx.fillStyle = ehClipfy ? "#2c3849" : ehViewz ? "#334237" : "#4a3a2b";
       ctx.fill();
 
       ctx.save();
       ctx.clip();
-      this._desenharPisoMadeira(ctx, 24, 198, 1152, 174, ehViewz ? "#47311f" : "#563a24", "rgba(0,0,0,0.2)");
+      this._desenharPisoMadeira(ctx, 24, 198, 1152, 174, (ehViewz || ehClipfy) ? "#47311f" : "#563a24", "rgba(0,0,0,0.2)");
       ctx.fillStyle = "#2b1d12";
       ctx.fillRect(24, 192, 1152, 8);
       ctx.restore();
@@ -3128,9 +3225,12 @@
       ctx.font = "700 11.5px 'Segoe UI', system-ui, sans-serif";
       ctx.fillStyle = corAcento;
       ctx.textAlign = "right";
-      ctx.fillText(ehViewz ? "OPERAÇÕES & CORTES DIÁRIOS" : "LINHA DE PRODUÇÃO DO EPISÓDIO", 1156, 98);
+      ctx.fillText(
+        ehClipfy ? "COMPETIÇÃO ATIVA • RANKING FECHA ÀS 20H" : ehViewz ? "OPERAÇÕES & CORTES DIÁRIOS" : "LINHA DE PRODUÇÃO DO EPISÓDIO",
+        1156, 98
+      );
 
-      if (!ehViewz) {
+      if (!ehViewz && !ehClipfy) {
         // Estúdio Frutas (parede creme-quente da foto principal + TV Lo-Fi Chill!)
         this._desenharJanelaFloresta(ctx, 42, 104, 52, 86, true);
         this._desenharPrateleiraFlutuante(ctx, 106, 134, 138, true, 0.4);
@@ -3148,6 +3248,31 @@
         ctx.fillText("→", 318, 250);
         ctx.fillText("→", 602, 250);
         ctx.fillText("→", 886, 250);
+      } else if (ehClipfy) {
+        // Arena Clipfy (parede azul-ardósia + TV Lo-Fi Chill + placa da competição ativa!)
+        this._desenharJanelaFloresta(ctx, 56, 104, 72, 86, true);
+        this._desenharPrateleiraFlutuante(ctx, 146, 126, 116, true, 4.4);
+        this._desenharHexPlanters(ctx, 344, 120);
+        this._desenharPegboard(ctx, 446, 112, 44, 48);
+        this._desenharPrateleiraFlutuante(ctx, 530, 126, 142, true, 5.5);
+        this._desenharTVParede(ctx, PROP_TV_CLIPFY, CANAIS_TV[this.tvCanalAndar.clipfy], this.hoverProp === "tv_andar", false);
+        this._desenharPrateleiraFlutuante(ctx, 932, 126, 138, true, 6.4);
+        this._desenharJanelaFloresta(ctx, 1094, 104, 68, 86, true);
+
+        // Placa da competição ativa no centro do andar Clipfy
+        arredondarRet(ctx, 466, 222, 274, 44, 8);
+        ctx.fillStyle = "#182230";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(109, 196, 255, 0.65)";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.font = "800 10.5px 'Segoe UI', system-ui, sans-serif";
+        ctx.fillStyle = "#ffca57";
+        ctx.textAlign = "center";
+        ctx.fillText("🏆 FABIO PORCHAT • CLIPFY LEAGUE", 603, 237);
+        ctx.font = "600 9.2px 'Segoe UI', system-ui, sans-serif";
+        ctx.fillStyle = "#cfe4fa";
+        ctx.fillText("Até 16 de janeiro de 2027 • Ranking fecha às 20h", 603, 253);
       } else {
         // Central Viewz (parede verde-sálvia + nichos hexagonais + TV Lo-Fi Chill!)
         this._desenharJanelaFloresta(ctx, 56, 104, 72, 86, true);
@@ -3686,7 +3811,8 @@
       ctx.lineWidth = 1;
       ctx.stroke();
       if (extraDot) {
-        ctx.fillStyle = timeDe(p.agente) === "viewz" ? "#76cf7e" : "#ffca57";
+        const tm = timeDe(p.agente);
+        ctx.fillStyle = tm === "clipfy" ? "#6dc4ff" : tm === "viewz" ? "#76cf7e" : "#ffca57";
         ctx.beginPath();
         ctx.arc(-(tw + extraDot) / 2 + 2, 15.5, 3, 0, Math.PI * 2);
         ctx.fill();
@@ -4689,12 +4815,13 @@
         ? [
             { x: 122, y: 76, w: 1040 },
             { x: 122, y: 276, w: 1040 },
-            { x: 122, y: 476, w: 1040 }
+            { x: 122, y: 476, w: 1040 },
+            { x: 122, y: 676, w: 1040 }
           ]
         : [{ x: 96, y: 84, w: 1060 }];
 
       const pontosChao = ehPredio
-        ? [[186, 208, 0.85], [184, 406, 0.85], [1020, 608, 0.85]]
+        ? [[186, 208, 0.85], [184, 406, 0.85], [184, 606, 0.85], [1020, 808, 0.85]]
         : this.visao === "terreo"
           ? [[92, 598, 1.05], [1106, 598, 1.05]]
           : [[94, 336, 1.02], [1106, 336, 1.02]];
@@ -4732,7 +4859,7 @@
       } else if (ev.id === "festa_junina") {
         pontosChao.forEach((p) => this._desenharFogueiraJunina(ctx, p[0], p[1] + 6, p[2]));
         const lanternas = ehPredio
-          ? [[245, 78], [960, 78], [245, 278], [960, 278], [245, 478], [960, 478]]
+          ? [[245, 78], [960, 78], [245, 278], [960, 278], [245, 478], [960, 478], [245, 678], [960, 678]]
           : [[140, 98], [1060, 98]];
         lanternas.forEach((l, i) => {
           const sway = Math.sin(this.tempo * 1.8 + i) * 2;
