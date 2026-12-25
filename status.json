@@ -22,12 +22,12 @@
     },
     {
       "descricao": "Monta o episódio, põe o texto de gancho e a legenda só de letras no meio da tela, sem barra, e fecha com o final limpo.",
-      "estado": "concluido",
+      "estado": "parado",
       "funcao": "Edição",
       "id": "edicao",
       "tarefaAtual": "Nenhuma tarefa em andamento",
       "time": "frutas",
-      "ultimaAtualizacao": "2026-12-23T22:10:00-03:00",
+      "ultimaAtualizacao": "2026-12-25T08:59:20-03:00",
       "ultimoResultado": "Vídeo do Caio banana comprando e comendo banana entregue, 25 segundos, vertical."
     },
     {
@@ -91,5 +91,5 @@
       "ultimoResultado": "Campanha do Ciate encerrada em 23/12 às 20h sem cortes. Get Worship e Amazon Prime ativas."
     }
   ],
-  "atualizadoEm": "2026-12-24T21:05:57-03:00"
+  "atualizadoEm": "2026-12-25T08:59:20-03:00"
 }
