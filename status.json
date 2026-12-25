@@ -72,12 +72,12 @@
     },
     {
       "descricao": "Depois que cada post publica, submete o link na aba de clips da campanha na Viewz e confirma se foi aceito.",
-      "estado": "parado",
+      "estado": "bloqueado",
       "funcao": "Registro",
       "id": "registro",
       "tarefaAtual": "Aguardando as primeiras postagens publicarem",
       "time": "viewz",
-      "ultimaAtualizacao": "2026-12-23T22:49:00-03:00",
+      "ultimaAtualizacao": "2026-12-25T10:43:57-03:00",
       "ultimoResultado": "Nenhum link submetido ainda."
     },
     {
@@ -91,5 +91,5 @@
       "ultimoResultado": "Campanha do Ciate encerrada em 23/12 às 20h sem cortes. Get Worship e Amazon Prime ativas."
     }
   ],
-  "atualizadoEm": "2026-12-25T10:43:45-03:00"
+  "atualizadoEm": "2026-12-25T10:43:57-03:00"
 }
