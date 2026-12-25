@@ -42,12 +42,12 @@
     },
     {
       "descricao": "Confere a biblioteca das campanhas da Viewz, baixa o material oficial novo e avisa campanha nova, saldo baixo e prazo acabando.",
-      "estado": "parado",
+      "estado": "bloqueado",
       "funcao": "Mineração",
       "id": "mineracao",
       "tarefaAtual": "Rotina diária agendada para as manhãs",
       "time": "viewz",
-      "ultimaAtualizacao": "2026-12-24T10:03:38-03:00",
+      "ultimaAtualizacao": "2026-12-25T10:43:45-03:00",
       "ultimoResultado": "Campanhas Get Worship e Amazon Prime aceitas e ativas, material oficial baixado."
     },
     {
@@ -91,5 +91,5 @@
       "ultimoResultado": "Campanha do Ciate encerrada em 23/12 às 20h sem cortes. Get Worship e Amazon Prime ativas."
     }
   ],
-  "atualizadoEm": "2026-12-25T09:00:48-03:00"
+  "atualizadoEm": "2026-12-25T10:43:45-03:00"
 }
