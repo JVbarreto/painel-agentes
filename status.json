@@ -12,12 +12,12 @@
     },
     {
       "descricao": "Gera as cenas no Google Flow da conta do Vitor, confere o custo em créditos antes de gerar e baixa os arquivos.",
-      "estado": "concluido",
+      "estado": "trabalhando",
       "funcao": "Geração no Flow",
       "id": "geracao-flow",
       "tarefaAtual": "Nenhuma tarefa em andamento",
       "time": "frutas",
-      "ultimaAtualizacao": "2026-12-24T17:51:23-03:00",
+      "ultimaAtualizacao": "2026-12-25T08:59:31-03:00",
       "ultimoResultado": "Cenas do Caio banana comprando e comendo banana geradas por 30 créditos, saldo em 950."
     },
     {
@@ -91,5 +91,5 @@
       "ultimoResultado": "Campanha do Ciate encerrada em 23/12 às 20h sem cortes. Get Worship e Amazon Prime ativas."
     }
   ],
-  "atualizadoEm": "2026-12-25T08:59:20-03:00"
+  "atualizadoEm": "2026-12-25T08:59:31-03:00"
 }
