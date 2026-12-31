@@ -2,12 +2,12 @@
   "agentes": [
     {
       "descricao": "Estuda referências sem copiar ninguém, cria a história original e entrega o roteiro completo com gancho, falas, virada e final limpo.",
-      "estado": "concluido",
+      "estado": "parado",
       "funcao": "Estudo e roteiro",
       "id": "estudo-roteiro",
       "tarefaAtual": "Nenhuma tarefa em andamento",
       "time": "frutas",
-      "ultimaAtualizacao": "2026-12-24T08:06:11-03:00",
+      "ultimaAtualizacao": "2026-12-31T08:59:32-03:00",
       "ultimoResultado": "Roteiro do episódio Caio banana e Dona Laranja entregue e aprovado para produção."
     },
     {
@@ -141,5 +141,5 @@
       "ultimoResultado": "Competição Fabio Porchat ativa até 16/01/2027."
     }
   ],
-  "atualizadoEm": "2026-12-29T10:24:29-03:00"
+  "atualizadoEm": "2026-12-31T08:59:32-03:00"
 }
